@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MuradGames | Oyun Dünyası</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1b2c'/%3E%3Cpath d='M15 45V19l17 14 17-14v26h-7V31l-10 8-10-8v14z' fill='%234fe3d0'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23f5ad34'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b1524;--card:#13263f;--card-h:#183152;
+  --border:rgba(79,227,208,.24);--accent:#4fe3d0;--gold:#f5ad34;
+  --text:#f1f5f9;--muted:#9fb3c8;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:radial-gradient(circle at top,#162f4f 0%,var(--bg) 60%);
+  color:var(--text);min-height:100vh;display:flex;flex-direction:column;
+}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:16px}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(11,21,36,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand svg{width:42px;height:42px;flex:none}
+.brand-txt b{font-size:20px;letter-spacing:-.02em;display:block;line-height:1.1}
+.brand-txt span{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.pill-info{
+  font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;
+  background:rgba(79,227,208,.12);border:1px solid var(--border);color:var(--accent);white-space:nowrap;
+}
+.hero{
+  margin:14px 0 22px;padding:24px 20px;border-radius:22px;text-align:center;
+  background:linear-gradient(135deg,rgba(20,45,76,.92),rgba(12,26,45,.96));
+  border:1px solid var(--border);box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.hero-logo{width:88px;height:88px;margin:0 auto 10px;display:block;filter:drop-shadow(0 8px 20px rgba(79,227,208,.25))}
+.hero h1{font-size:clamp(22px,5vw,36px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.hero p{color:var(--muted);font-size:clamp(13px,2.5vw,15px);max-width:520px;margin:0 auto;line-height:1.5}
+.warn{
+  display:none;margin-bottom:18px;padding:14px 16px;border-radius:16px;
+  background:rgba(245,173,52,.13);border:1px solid rgba(245,173,52,.5);color:#fde68a;font-size:13px;line-height:1.5;
+}
+.warn.ok{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.5);color:#a7f3d0}
+.pick-btn{
+  display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:10px 16px;
+  border:0;border-radius:10px;background:var(--gold);color:#1b1406;font-weight:800;font-size:14px;cursor:pointer;
+}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-head h2{font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px}
+.card{
+  display:flex;flex-direction:column;gap:12px;padding:18px;
+  border:1px solid var(--border);border-radius:18px;background:var(--card);
+  color:inherit;text-decoration:none;transition:transform .16s,border-color .16s,background .16s;
+}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--accent);background:var(--card-h);outline:none}
+.card:active{transform:scale(.98)}
+.card-top{display:flex;align-items:center;gap:14px}
+.glogo{width:60px;height:60px;border-radius:14px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.card-meta{min-width:0}
+.tag{
+  display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  padding:3px 8px;border-radius:99px;background:rgba(245,173,52,.16);color:var(--gold);margin-bottom:4px;
+}
+.card h3{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;border-radius:12px;background:linear-gradient(135deg,#4fe3d0,#22b8cf);
+  color:#06202a;font-weight:800;font-size:15px;
+}
+footer{margin-top:auto;text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid rgba(255,255,255,.06)}
+#gameOverlay{display:none;position:fixed;inset:0;z-index:999;background:#08101c}
+#gameFrame{width:100%;height:100%;border:0;display:block}
+@media(max-width:480px){
+  .wrap{padding:12px}
+  .hero{padding:18px 14px;margin-bottom:16px}
+  .pill-info{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3d0"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+        <rect width="64" height="64" rx="16" fill="#13263f" stroke="#4fe3d0" stroke-width="2.5"/>
+        <path d="M15 45V19l17 14 17-14v26h-7V31l-10 8-10-8v14z" fill="url(#mg)"/>
+        <circle cx="49" cy="15" r="5" fill="#f5ad34"/>
+      </svg>
+      <div class="brand-txt"><b>MuradGames</b><span>AZƏRBAYCAN OYUN PORTALI</span></div>
+    </a>
+    <span class="pill-info">📱 Telefon &amp; 💻 Kompüter</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <svg class="hero-logo" viewBox="0 0 96 96" aria-hidden="true">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3d0"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+      <path d="M48 6L84 22v26c0 22-15 36-36 42C27 84 12 70 12 48V22z" fill="#0d1d33" stroke="url(#hg)" stroke-width="4"/>
+      <path d="M26 60V32l22 18 22-18v28h-8V46L48 58 34 46v14z" fill="url(#hg)"/>
+      <circle cx="48" cy="24" r="5" fill="#f5ad34"/>
+    </svg>
+    <h1>Oyun Dünyasına Xoş Gəldin</h1>
+    <p>Bütün oyunlar həm telefon, həm də kompüter ekranına tam uyğundur. İstədiyin oyunu seç və dərhal başla.</p>
+  </section>
+
+  <div id="pathWarn" class="warn">
+    <div id="warnText"></div>
+    <button id="pickFilesBtn" class="pick-btn" style="display:none">📂 Oyun fayllarını seç (Telefonda aç)</button>
+    <input id="localPicker" type="file" multiple accept=".html,.htm,text/html" style="display:none">
+  </div>
+
+  <div class="sec-head"><h2>Oyun Seçimi</h2><span style="font-size:13px;color:var(--muted)">6 Oyun</span></div>
+
+  <div class="grid" id="gameGrid">
+    <a class="card" href="games/yuruyen-adam.html" data-file="yuruyen-adam.html">
+      <div class="card-top">
+        <svg class="glogo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1b4332"/>
+          <path d="M0 48h64v16H0z" fill="#40916c"/>
+          <rect x="42" y="34" width="10" height="14" rx="3" fill="#ef4444"/>
+          <circle cx="24" cy="18" r="5" fill="#fde68a"/>
+          <path d="M24 24l-2 11-7 9m9-20l7 5m-7 6l7 9" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="card-meta"><span class="tag">2D Qaçış · 100 Səviyyə</span><h3>Yürüyen Adam</h3></div>
+      </div>
+      <p>Qaç, tullan, əyil və maneələri keçərək xəritələri tamamla.</p>
+      <span class="btn">Oyna ▶</span>
+    </a>
+
+    <a class="card" href="games/yeriyen-adam.html" data-file="yeriyen-adam.html">
+      <div class="card-top">
+        <svg class="glogo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1e1b4b"/>
+          <path d="M12 64L26 24h12l14 40z" fill="#312e81"/>
+          <path d="M31 24h2l3 40h-8z" fill="#facc15"/>
+          <circle cx="32" cy="17" r="5.5" fill="#60a5fa"/>
+          <path d="M25 27h14l-2 15H27z" fill="#3b82f6"/>
+        </svg>
+        <div class="card-meta"><span class="tag">3D Qaçış · AI &amp; Otaq</span><h3>Yeriyən Adam 3D</h3></div>
+      </div>
+      <p>Üçölçülü 3 zolaqlı yolda qaçış, 200 kostyum və onlayn yarış.</p>
+      <span class="btn">Oyna ▶</span>
+    </a>
+
+    <a class="card" href="games/bir-atishma-oyunu.html" data-file="bir-atishma-oyunu.html">
+      <div class="card-top">
+        <svg class="glogo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1f122b"/>
+          <circle cx="32" cy="32" r="18" fill="none" stroke="#ff647c" stroke-width="3.5"/>
+          <circle cx="32" cy="32" r="7" fill="#ffca58"/>
+          <path d="M32 8v10M32 46v10M8 32h10M46 32h10" stroke="#60e6e3" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div class="card-meta"><span class="tag">3D Arena · 4 Silah</span><h3>Bir Atışma Oyunu</h3></div>
+      </div>
+      <p>3D arenada botlarla və ya onlayn dostlarınla dinamik döyüş.</p>
+      <span class="btn">Oyna ▶</span>
+    </a>
+
+    <a class="card" href="games/theaze-archery.html" data-file="theaze-archery.html">
+      <div class="card-top">
+        <svg class="glogo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0e2a4d"/>
+          <rect x="0" y="0" width="64" height="5" fill="#0092bc"/>
+          <rect x="0" y="5" width="64" height="5" fill="#e4002b"/>
+          <rect x="0" y="10" width="64" height="5" fill="#00af66"/>
+          <circle cx="32" cy="38" r="17" fill="#f8fafc"/>
+          <circle cx="32" cy="38" r="12" fill="#0288d1"/>
+          <circle cx="32" cy="38" r="7" fill="#e53935"/>
+          <circle cx="32" cy="38" r="3.5" fill="#ffd21f"/>
+        </svg>
+        <div class="card-meta"><span class="tag">AKOF &amp; 3D Şəhər</span><h3>TheAzeArchery</h3></div>
+      </div>
+      <p>Rəsmi AKOF xal hesabı və Azərbaycan şəhərlərində 3D oxatma.</p>
+      <span class="btn">Oyna ▶</span>
+    </a>
+
+    <a class="card" href="games/mese-oxcusu.html" data-file="mese-oxcusu.html">
+      <div class="card-top">
+        <svg class="glogo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0f2922"/>
+          <path d="M16 52l8-24 8 24zM32 52l10-30 10 30z" fill="#10b981"/>
+          <path d="M18 18c14 0 22 10 22 24" fill="none" stroke="#f5ad34" stroke-width="4" stroke-linecap="round"/>
+          <path d="M16 38L44 16m0 0h-8m8 0v8" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="card-meta"><span class="tag">3D Meşə Oxçuluğu</span><h3>Meşə Oxçusu</h3></div>
+      </div>
+      <p>Küləyi və məsafəni hesabla, meşədə hərəkətli hədəfləri vur.</p>
+      <span class="btn">Oyna ▶</span>
+    </a>
+
+    <a class="card" href="games/baki-auto.html" data-file="baki-auto.html">
+      <div class="card-top">
+        <svg class="glogo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#2a1d3d"/>
+          <path d="M14 42c2-12 6-22 10-28 4 6 6 16 6 28zM30 42c2-10 5-18 8-22 3 4 5 12 6 22z" fill="#ff7a1a"/>
+          <rect x="10" y="40" width="44" height="12" rx="5" fill="#e63946"/>
+          <rect x="18" y="34" width="24" height="8" rx="3" fill="#ffd24a"/>
+          <circle cx="20" cy="52" r="5" fill="#111827" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="44" cy="52" r="5" fill="#111827" stroke="#94a3b8" stroke-width="2"/>
+        </svg>
+        <div class="card-meta"><span class="tag">3D Bakı Açıq Dünya</span><h3>Bakı Avto</h3></div>
+      </div>
+      <p>Alov Qüllələri və Qız Qalası fonunda maşın sür və missiyaları keç.</p>
+      <span class="btn">Oyna ▶</span>
+    </a>
+  </div>
+</main>
+
+<div id="gameOverlay"><iframe id="gameFrame"></iframe></div>
+
+<footer>© 2026 MuradGames · Telefon və kompüter üçün</footer>
+
+<script>
+(()=>{
+  const warn=document.getElementById("pathWarn");
+  const warnText=document.getElementById("warnText");
+  const pickBtn=document.getElementById("pickFilesBtn");
+  const picker=document.getElementById("localPicker");
+  const overlay=document.getElementById("gameOverlay");
+  const frame=document.getElementById("gameFrame");
+  const cards=[...document.querySelectorAll("#gameGrid .card[data-file]")];
+
+  if(location.protocol==="content:"){
+    const loaded=new Map();
+    let pendingFile=null;
+
+    warn.style.display="block";
+    warnText.innerHTML="⚠ <b>Android fayl məhdudiyyəti (content://):</b> Telefonun Fayllar/Yükləmələr bölməsindən birbaşa açdıqda brauzer digər fayllara keçidə icazə vermir.<br>• <b>Sayt kimi açmaq üçün:</b> Qovluğu <b>Netlify Drop</b> (app.netlify.com/drop) və ya <b>GitHub Pages</b>-ə yükləyin.<br>• <b>Telefonda elə indi oynamaq üçün:</b> Aşağıdakı düymədən <code>games/</code> içindəki oyun fayllarını seçin:";
+    pickBtn.style.display="inline-flex";
+
+    async function launchLocal(fileName){
+      const f=loaded.get(fileName);
+      if(!f){pendingFile=fileName;picker.click();return}
+      let html=await f.text();
+      html=html.replace(/href="\.\.\/index\.html"/g,'href="#" onclick="parent.postMessage(\'closeGame\',\'*\');return false;"');
+      frame.srcdoc=html;
+      overlay.style.display="block";
+    }
+
+    pickBtn.onclick=()=>picker.click();
+    picker.onchange=()=>{
+      let cnt=0;
+      for(const f of picker.files){
+        loaded.set(f.name.toLowerCase(),f);
+        cnt++;
+      }
+      if(cnt>0){
+        warn.classList.add("ok");
+        warnText.innerHTML=`✅ <b>${loaded.size} fayl seçildi!</b> İndi istədiyiniz oyunun "Oyna ▶" düyməsinə basa bilərsiniz.`;
+        if(pendingFile&&loaded.has(pendingFile)){
+          const f=pendingFile;pendingFile=null;launchLocal(f);
+        }
+      }
+    };
+
+    cards.forEach(c=>c.addEventListener("click",e=>{
+      e.preventDefault();
+      launchLocal(c.dataset.file);
+    }));
+
+    window.addEventListener("message",e=>{
+      if(e.data==="closeGame"){frame.srcdoc="";overlay.style.display="none"}
+    });
+    return;
+  }
+
+  if(location.protocol.startsWith("http")){
+    (async()=>{
+      try{
+        const r1=await fetch("games/"+cards[0].dataset.file,{method:"HEAD"});
+        if(r1.ok)return;
+        const r2=await fetch(cards[0].dataset.file,{method:"HEAD"});
+        if(r2.ok){cards.forEach(a=>a.setAttribute("href",a.dataset.file));return}
+        warn.style.display="block";
+        warnText.textContent="⚠ Oyun faylları tapılmadı. 6 oyun faylını 'games/' qovluğunun içinə yükləyin.";
+      }catch(e){}
+    })();
+  }
+})();
+</script>
+</body>
+</html>
