@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MuradGames | Oyun Dünyası</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1b2c'/%3E%3Cpath d='M15 45V19l17 14 17-14v26h-7V31l-10 8-10-8v14z' fill='%234fe3d0'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23f5ad34'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b1524;--card:#13263f;--card-h:#183152;
+  --border:rgba(79,227,208,.24);--accent:#4fe3d0;--gold:#f5ad34;
+  --text:#f1f5f9;--muted:#9fb3c8;--danger:#ff647c;--ok:#10b981;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:radial-gradient(circle at top,#162f4f 0%,var(--bg) 60%);
+  color:var(--text);min-height:100vh;display:flex;flex-direction:column;
+}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:16px}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(11,21,36,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand svg{width:42px;height:42px;flex:none}
+.brand-txt b{font-size:20px;letter-spacing:-.02em;display:block;line-height:1.1}
+.brand-txt span{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.pill-info{
+  font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;
+  background:rgba(79,227,208,.12);border:1px solid var(--border);color:var(--accent);white-space:nowrap;
+}
+.hero{
+  margin:14px 0 18px;padding:22px 18px;border-radius:22px;text-align:center;
+  background:linear-gradient(135deg,rgba(20,45,76,.92),rgba(12,26,45,.96));
+  border:1px solid var(--border);box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.hero-logo{width:80px;height:80px;margin:0 auto 10px;display:block;filter:drop-shadow(0 8px 20px rgba(79,227,208,.25))}
+.hero h1{font-size:clamp(22px,5vw,34px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.hero p{color:var(--muted);font-size:clamp(13px,2.5vw,15px);max-width:580px;margin:0 auto 14px;line-height:1.5}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.act-btn{
+  border:1px solid var(--border);background:rgba(79,227,208,.14);color:var(--text);
+  padding:9px 14px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;
+}
+.act-btn.gold{background:linear-gradient(135deg,#f5ad34,#d98212);border-color:#fcd34d;color:#1b1406}
+.act-btn.ok{background:linear-gradient(135deg,#10b981,#059669);border-color:#6ee7b7;color:#fff}
+.act-btn:active{transform:scale(.97)}
+
+.status-bar{
+  margin-bottom:16px;padding:13px 16px;border-radius:16px;font-size:13px;line-height:1.5;
+  background:rgba(245,173,52,.13);border:1px solid rgba(245,173,52,.45);color:#fde68a;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.status-bar.ready{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.5);color:#a7f3d0}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px;gap:10px}
+.sec-head h2{font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.card{
+  display:flex;flex-direction:column;gap:12px;padding:18px;
+  border:1px solid var(--border);border-radius:18px;background:var(--card);
+  color:inherit;transition:transform .16s,border-color .16s,background .16s;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--card-h)}
+.card-top{display:flex;align-items:center;gap:14px}
+.glogo{width:58px;height:58px;border-radius:14px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.card-meta{min-width:0;flex:1}
+.tag{
+  display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  padding:3px 8px;border-radius:99px;background:rgba(245,173,52,.16);color:var(--gold);margin-bottom:4px;
+}
+.tag.ok{background:rgba(16,185,129,.18);color:#6ee7b7}
+.tag.copy{background:rgba(79,227,208,.18);color:var(--accent)}
+.card h3{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.card-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;cursor:pointer;
+  min-height:42px;border-radius:11px;font-weight:800;font-size:13px;padding:0 12px;
+}
+.btn-play{flex:1;background:linear-gradient(135deg,#4fe3d0,#22b8cf);color:#06202a}
+.btn-dl{background:rgba(245,173,52,.16);border:1px solid rgba(245,173,52,.45);color:var(--gold)}
+.btn-cp{background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--text)}
+.btn-del{background:rgba(255,100,124,.15);border:1px solid rgba(255,100,124,.45);color:var(--danger)}
+.btn:active{transform:scale(.97)}
+
+footer{margin-top:auto;text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid rgba(255,255,255,.06)}
+
+#gameOverlay{display:none;position:fixed;inset:0;z-index:999;background:#08101c}
+#gameFrame{width:100%;height:100%;border:0;display:block}
+#backPortalBtn{
+  position:fixed;left:calc(50% - 62px);bottom:calc(6px + env(safe-area-inset-bottom,0px));
+  z-index:1000;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(0,0,0,.62);color:#fff;font-size:16px;line-height:32px;text-align:center;
+  cursor:pointer;padding:0;backdrop-filter:blur(6px);
+}
+#backPortalBtn:hover{border-color:var(--accent);background:rgba(19,38,63,.95)}
+
+.modal{display:none;position:fixed;inset:0;z-index:1200;background:rgba(5,10,18,.78);backdrop-filter:blur(6px);place-items:center;padding:16px}
+.modal.open{display:grid}
+.mbox{width:min(540px,96vw);max-height:90vh;overflow-y:auto;background:#102036;border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mbox h3{font-size:18px;font-weight:800}
+.mbox label{font-size:12px;color:var(--muted);font-weight:700}
+.mbox input,.mbox textarea,.mbox select{
+  width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:10px;
+  padding:9px 11px;color:var(--text);font:inherit;
+}
+.mbox textarea{min-height:140px;font-family:monospace;font-size:12px;resize:vertical}
+#toast{
+  position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:1500;
+  background:#0e1b2c;border:1px solid var(--accent);color:var(--text);
+  padding:9px 16px;border-radius:12px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+@media(max-width:480px){
+  .wrap{padding:12px}
+  .hero{padding:18px 14px;margin-bottom:14px}
+  .pill-info{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="#top" onclick="return false">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3d0"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+        <rect width="64" height="64" rx="16" fill="#13263f" stroke="#4fe3d0" stroke-width="2.5"/>
+        <path d="M15 45V19l17 14 17-14v26h-7V31l-10 8-10-8v14z" fill="url(#mg)"/>
+        <circle cx="49" cy="15" r="5" fill="#f5ad34"/>
+      </svg>
+      <div class="brand-txt"><b>MuradGames</b><span>AZƏRBAYCAN OYUN PORTALI</span></div>
+    </a>
+    <span class="pill-info">📱 Telefon &amp; 💻 Kompüter</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <svg class="hero-logo" viewBox="0 0 96 96" aria-hidden="true">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe3d0"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+      <path d="M48 6L84 22v26c0 22-15 36-36 42C27 84 12 70 12 48V22z" fill="#0d1d33" stroke="url(#hg)" stroke-width="4"/>
+      <path d="M26 60V32l22 18 22-18v28h-8V46L48 58 34 46v14z" fill="url(#hg)"/>
+      <circle cx="48" cy="24" r="5" fill="#f5ad34"/>
+    </svg>
+    <h1>Oyun Dünyasına Xoş Gəldin</h1>
+    <p>Oyunları saytın içindən oyna, kopyalarını yarat, ayrı-ayrı <code>.html</code> kimi yüklə və ya hamısını <b>tək HTML faylına</b> yığıb saxla.</p>
+    <div class="hero-actions">
+      <button class="act-btn gold" id="btnPickFiles">📂 Oyun Fayllarını Seç (6 fayl)</button>
+      <button class="act-btn ok" id="btnExportBundle">📦 Tək HTML Faylına Yığ və Yüklə</button>
+      <button class="act-btn" id="btnDlAll">⬇ Yüklənmişləri Endir (.html)</button>
+      <button class="act-btn" id="btnNewCopy">📋 Yeni Kopya Yarat</button>
+    </div>
+    <input id="filePicker" type="file" multiple accept=".html,.htm,text/html" style="display:none">
+  </section>
+
+  <div id="statusBar" class="status-bar">
+    <div id="statusText">⏳ 0/6 oyun daxil edilib. Yuxarıdakı <b>"📂 Oyun Fayllarını Seç"</b> düyməsi ilə 6 oyunu seçin və sonra <b>"📦 Tək HTML Faylına Yığ"</b> düyməsini basın.</div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Oyun Seçimi</h2>
+    <span id="gameCount" style="font-size:13px;color:var(--muted)">6 Oyun</span>
+  </div>
+  <div class="grid" id="gameGrid"></div>
+
+  <div id="copiesSection" style="display:none">
+    <div class="sec-head">
+      <h2>Yaradılmış Kopyalar</h2>
+      <span id="copyCount" style="font-size:13px;color:var(--accent)">0 Kopya</span>
+    </div>
+    <div class="grid" id="copyGrid"></div>
+  </div>
+</main>
+
+<div id="gameOverlay">
+  <iframe id="gameFrame"></iframe>
+  <button id="backPortalBtn" title="Portala qayıt">🏠</button>
+</div>
+
+<div class="modal" id="copyModal">
+  <div class="mbox">
+    <h3>📋 Oyun Kopyası Yarat / HTML Yapışdır</h3>
+    <label for="cpSource">Mənbə oyun</label>
+    <select id="cpSource"></select>
+    <label for="cpTitle">Kopyanın adı</label>
+    <input id="cpTitle" type="text" placeholder="Məs: Yürüyen Adam (Kopya)">
+    <label for="cpFile">Yükləmə fayl adı (.html)</label>
+    <input id="cpFile" type="text" placeholder="yuruyen-adam-kopya.html">
+    <label for="cpCode">HTML Kodu (istəsəniz dəyişin və ya yeni oyun kodu yapışdırın)</label>
+    <textarea id="cpCode" placeholder="<!doctype html>..."></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn btn-cp" id="cpCancel">Ləğv et</button>
+      <button class="btn btn-dl" id="cpSaveDl">💾 Yarat və Yüklə</button>
+      <button class="btn btn-play" style="flex:0 0 auto" id="cpSave">✓ Saytda Saxla</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<footer>© 2026 MuradGames · Telefon və kompüter üçün</footer>
+
+<!-- Tək HTML faylına yığıldıqda oyun mənbələri avtomatik buraya əlavə olunur -->
+<div id="embeddedStore" style="display:none"></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const toast=m=>{const e=$("toast");e.textContent=m;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,2200)};
+
+const BASE_GAMES=[
+  {
+    id:"yuruyen-adam",file:"yuruyen-adam.html",title:"Yürüyen Adam",tag:"2D Qaçış · 100 Səviyyə",
+    desc:"Qaç, tullan, əyil və maneələri keçərək xəritələri tamamla.",
+    match:["yürüyen adam 2d","yuruyen-adam","ya2d_v2"],
+    svg:`<svg class="glogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1b4332"/><path d="M0 48h64v16H0z" fill="#40916c"/><rect x="42" y="34" width="10" height="14" rx="3" fill="#ef4444"/><circle cx="24" cy="18" r="5" fill="#fde68a"/><path d="M24 24l-2 11-7 9m9-20l7 5m-7 6l7 9" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`
+  },
+  {
+    id:"yeriyen-adam",file:"yeriyen-adam.html",title:"Yeriyən Adam 3D",tag:"3D Qaçış · AI & Otaq",
+    desc:"Üçölçülü 3 zolaqlı yolda qaçış, 200 kostyum və onlayn yarış.",
+    match:["yürüyen adam 3d","yeriyen-adam","ya3d_v2"],
+    svg:`<svg class="glogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e1b4b"/><path d="M12 64L26 24h12l14 40z" fill="#312e81"/><path d="M31 24h2l3 40h-8z" fill="#facc15"/><circle cx="32" cy="17" r="5.5" fill="#60a5fa"/><path d="M25 27h14l-2 15H27z" fill="#3b82f6"/></svg>`
+  },
+  {
+    id:"bir-atishma-oyunu",file:"bir-atishma-oyunu.html",title:"Bir Atışma Oyunu",tag:"3D Arena · 4 Silah",
+    desc:"3D arenada botlarla və ya onlayn dostlarınla dinamik döyüş.",
+    match:["bir atışma oyunu","bir-atishma-oyunu","3f-save-v2"],
+    svg:`<svg class="glogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f122b"/><circle cx="32" cy="32" r="18" fill="none" stroke="#ff647c" stroke-width="3.5"/><circle cx="32" cy="32" r="7" fill="#ffca58"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10" stroke="#60e6e3" stroke-width="3.5" stroke-linecap="round"/></svg>`
+  },
+  {
+    id:"theaze-archery",file:"theaze-archery.html",title:"TheAzeArchery",tag:"AKOF & 3D Şəhər",
+    desc:"Rəsmi AKOF xal hesabı və Azərbaycan şəhərlərində 3D oxatma.",
+    match:["theazearchery","theaze-archery","aze_archery"],
+    svg:`<svg class="glogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e2a4d"/><rect width="64" height="5" fill="#0092bc"/><rect y="5" width="64" height="5" fill="#e4002b"/><rect y="10" width="64" height="5" fill="#00af66"/><circle cx="32" cy="38" r="17" fill="#f8fafc"/><circle cx="32" cy="38" r="12" fill="#0288d1"/><circle cx="32" cy="38" r="7" fill="#e53935"/><circle cx="32" cy="38" r="3.5" fill="#ffd21f"/></svg>`
+  },
+  {
+    id:"mese-oxcusu",file:"mese-oxcusu.html",title:"Meşə Oxçusu",tag:"3D Meşə Oxçuluğu",
+    desc:"Küləyi və məsafəni hesabla, meşədə hərəkətli hədəfləri vur.",
+    match:["meşə oxçusu","mese-oxcusu","okcu3d_v2"],
+    svg:`<svg class="glogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f2922"/><path d="M16 52l8-24 8 24zM32 52l10-30 10 30z" fill="#10b981"/><path d="M18 18c14 0 22 10 22 24" fill="none" stroke="#f5ad34" stroke-width="4" stroke-linecap="round"/><path d="M16 38L44 16m0 0h-8m8 0v8" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/></svg>`
+  },
+  {
+    id:"baki-auto",file:"baki-auto.html",title:"Bakı Avto",tag:"3D Bakı Açıq Dünya",
+    desc:"Alov Qüllələri və Qız Qalası fonunda maşın sür və missiyaları keç.",
+    match:["azərbaycan auto","baki-auto","baki_v2"],
+    svg:`<svg class="glogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2a1d3d"/><path d="M14 42c2-12 6-22 10-28 4 6 6 16 6 28zM30 42c2-10 5-18 8-22 3 4 5 12 6 22z" fill="#ff7a1a"/><rect x="10" y="40" width="44" height="12" rx="5" fill="#e63946"/><rect x="18" y="34" width="24" height="8" rx="3" fill="#ffd24a"/><circle cx="20" cy="52" r="5" fill="#111827" stroke="#94a3b8" stroke-width="2"/><circle cx="44" cy="52" r="5" fill="#111827" stroke="#94a3b8" stroke-width="2"/></svg>`
+  }
+];
+
+const gameSources=new Map();
+let customCopies=[];
+try{customCopies=JSON.parse(localStorage.getItem("mg_custom_copies")||"[]")}catch(e){}
+const saveCopies=()=>{try{localStorage.setItem("mg_custom_copies",JSON.stringify(customCopies))}catch(e){}};
+
+// 1) Daxili paketdən (əgər artıq yığılmış fayldırsa) mənbələri oxu
+document.querySelectorAll('script[type="text/plain"][data-game-id]').forEach(el=>{
+  const raw=el.textContent.trim().replace(/<\\\/script>/gi,"<\/script>");
+  if(raw)gameSources.set(el.dataset.gameId,raw);
+});
+document.querySelectorAll('script[type="text/plain"][data-copy-json]').forEach(el=>{
+  try{
+    const cp=JSON.parse(el.textContent);
+    if(cp&&!customCopies.some(x=>x.id===cp.id))customCopies.push(cp);
+  }catch(e){}
+});
+
+function downloadHtml(html,filename){
+  const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+
+function launchHtml(html){
+  if(!html){toast("⚠ Əvvəlcə bu oyunun .html faylını seçin");$("filePicker").click();return}
+  const clean=html.replace(/href="\.\.\/index\.html"/g,'href="#" onclick="parent.postMessage(\'closeGame\',\'*\');return false;"');
+  $("gameFrame").srcdoc=clean;
+  $("gameOverlay").style.display="block";
+}
+function closeGame(){$("gameFrame").srcdoc="";$("gameOverlay").style.display="none"}
+$("backPortalBtn").onclick=closeGame;
+window.addEventListener("message",e=>{if(e.data==="closeGame")closeGame()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gameOverlay").style.display==="block")closeGame()});
+
+function detectGameId(filename,text){
+  const fn=filename.toLowerCase(),low=text.slice(0,3000).toLowerCase()+text.slice(-3000).toLowerCase();
+  for(const g of BASE_GAMES){
+    if(fn===g.file||fn.includes(g.id))return g.id;
+    if(g.match.some(m=>low.includes(m)))return g.id;
+  }
+  return null;
+}
+
+function render(){
+  const readyCount=BASE_GAMES.filter(g=>gameSources.has(g.id)).length;
+  const bar=$("statusBar"),st=$("statusText");
+  if(readyCount===BASE_GAMES.length){
+    bar.classList.add("ready");
+    st.innerHTML=`✅ <b>6/6 oyun hazırdır!</b> İndi istədiyinizi oynaya, <code>.html</code> kimi yükləyə, kopyasını yarada və ya <b>"📦 Tək HTML Faylına Yığ"</b> ilə bütün saytı tək fayl edə bilərsiniz.`;
+  }else{
+    bar.classList.remove("ready");
+    st.innerHTML=`⏳ <b>${readyCount}/6 oyun yüklənib.</b> Qalan oyunları əlavə etmək üçün <b>"📂 Oyun Fayllarını Seç"</b> düyməsinə basın.`;
+  }
+
+  $("gameGrid").innerHTML=BASE_GAMES.map(g=>{
+    const has=gameSources.has(g.id);
+    return `<div class="card">
+      <div class="card-top">${g.svg}<div class="card-meta"><span class="tag ${has?"ok":""}">${has?"✓ Hazırdır · ":""}${g.tag}</span><h3>${g.title}</h3></div></div>
+      <p>${g.desc}</p>
+      <div class="card-btns">
+        <button class="btn btn-play" data-play="${g.id}">${has?"Oyna ▶":"Fayl Seç 📂"}</button>
+        <button class="btn btn-dl" data-dl="${g.id}" ${has?"":"disabled"} title="Yüklə (.html)">⬇ Yüklə</button>
+        <button class="btn btn-cp" data-cp="${g.id}" title="Kopya yarat">📋</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("copiesSection").style.display=customCopies.length?"block":"none";
+  $("copyCount").textContent=customCopies.length+" Kopya";
+  $("copyGrid").innerHTML=customCopies.map((c,idx)=>{
+    const base=BASE_GAMES.find(g=>g.id===c.baseId)||BASE_GAMES[0];
+    return `<div class="card">
+      <div class="card-top">${base.svg}<div class="card-meta"><span class="tag copy">Kopya · ${c.file}</span><h3>${c.title.replace(/</g,"&lt;")}</h3></div></div>
+      <div class="card-btns">
+        <button class="btn btn-play" data-cplay="${idx}">Oyna ▶</button>
+        <button class="btn btn-dl" data-cdl="${idx}">⬇ Yüklə</button>
+        <button class="btn btn-del" data-cdel="${idx}" title="Sil">🗑</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+$("gameGrid").onclick=e=>{
+  const p=e.target.closest("[data-play]"),d=e.target.closest("[data-dl]"),c=e.target.closest("[data-cp]");
+  if(p){const id=p.dataset.play;launchHtml(gameSources.get(id))}
+  if(d){const g=BASE_GAMES.find(x=>x.id===d.dataset.dl);if(g&&gameSources.has(g.id))downloadHtml(gameSources.get(g.id),g.file)}
+  if(c){openCopyModal(c.dataset.cp)}
+};
+$("copyGrid").onclick=e=>{
+  const p=e.target.closest("[data-cplay]"),d=e.target.closest("[data-cdl]"),del=e.target.closest("[data-cdel]");
+  if(p){launchHtml(customCopies[+p.dataset.cplay].html)}
+  if(d){const c=customCopies[+d.dataset.cdl];downloadHtml(c.html,c.file)}
+  if(del){customCopies.splice(+del.dataset.cdel,1);saveCopies();render();toast("Kopya silindi")}
+};
+
+// Fayl seçici
+$("btnPickFiles").onclick=()=>$("filePicker").click();
+$("filePicker").onchange=async()=>{
+  let added=0;
+  for(const f of $("filePicker").files){
+    const txt=await f.text();
+    const id=detectGameId(f.name,txt);
+    if(id){gameSources.set(id,txt);added++}
+  }
+  $("filePicker").value="";
+  render();
+  toast(added?`✅ ${added} oyun əlavə edildi! (${gameSources.size}/6)`:"⚠ Uyğun oyun faylı tapılmadı");
+};
+
+// HTTP server üzərindədirsə games/ qovluğundan avtomatik oxumağa cəhd et
+if(location.protocol.startsWith("http")){
+  (async()=>{
+    let changed=false;
+    for(const g of BASE_GAMES){
+      if(gameSources.has(g.id))continue;
+      try{
+        let r=await fetch("games/"+g.file);
+        if(!r.ok)r=await fetch(g.file);
+        if(r.ok){gameSources.set(g.id,await r.text());changed=true}
+      }catch(e){}
+    }
+    if(changed)render();
+  })();
+}
+
+// Kopya yaratma modalı
+function openCopyModal(baseId="yuruyen-adam"){
+  $("cpSource").innerHTML=BASE_GAMES.map(g=>`<option value="${g.id}">${g.title} ${gameSources.has(g.id)?"(Hazır)":"(Boş)"}</option>`).join("");
+  $("cpSource").value=baseId;
+  fillCopyFields(baseId);
+  $("copyModal").classList.add("open");
+}
+function fillCopyFields(id){
+  const g=BASE_GAMES.find(x=>x.id===id)||BASE_GAMES[0];
+  $("cpTitle").value=g.title+" (Kopya)";
+  $("cpFile").value=g.id+"-kopya.html";
+  $("cpCode").value=gameSources.get(id)||"";
+}
+$("cpSource").onchange=()=>fillCopyFields($("cpSource").value);
+$("btnNewCopy").onclick=()=>openCopyModal();
+$("cpCancel").onclick=()=>$("copyModal").classList.remove("open");
+
+function commitCopy(alsoDownload){
+  const code=$("cpCode").value.trim();
+  if(!code){toast("⚠ HTML kodu boşdur");return}
+  const title=($("cpTitle").value.trim()||"Oyun Kopyası");
+  let file=($("cpFile").value.trim()||"oyun-kopya.html").replace(/[^a-zA-Z0-9._-]/g,"-");
+  if(!file.endsWith(".html")&&!file.endsWith(".htm"))file+=".html";
+  const finalHtml=code.replace(/<title>[\s\S]*?<\/title>/i,`<title>${title.replace(/</g,"&lt;")}<\/title>`);
+  customCopies.unshift({id:Date.now(),baseId:$("cpSource").value,title,file,html:finalHtml});
+  saveCopies();render();$("copyModal").classList.remove("open");
+  if(alsoDownload)downloadHtml(finalHtml,file);
+  toast("✓ Kopya yaradıldı");
+}
+$("cpSave").onclick=()=>commitCopy(false);
+$("cpSaveDl").onclick=()=>commitCopy(true);
+
+// Bütün yüklənmiş oyunları ayrı .html kimi endir
+$("btnDlAll").onclick=()=>{
+  const list=BASE_GAMES.filter(g=>gameSources.has(g.id));
+  if(!list.length){toast("⚠ Əvvəlcə oyun fayllarını seçin");$("filePicker").click();return}
+  list.forEach((g,i)=>setTimeout(()=>downloadHtml(gameSources.get(g.id),g.file),i*280));
+  toast(`⬇ ${list.length} oyun yüklənir...`);
+};
+
+// Hamısını TƏK HTML FAYLINA yığ və yüklə
+$("btnExportBundle").onclick=()=>{
+  if(gameSources.size===0){toast("⚠ Əvvəlcə oyun fayllarını seçin");$("filePicker").click();return}
+  const clone=document.documentElement.cloneNode(true);
+  const store=clone.querySelector("#embeddedStore");
+  store.innerHTML="";
+  for(const g of BASE_GAMES){
+    const html=gameSources.get(g.id);
+    if(html){
+      const s=document.createElement("script");
+      s.type="text/plain";
+      s.setAttribute("data-game-id",g.id);
+      s.textContent="\n"+html.replace(/<\/script>/gi,"<\\/script>")+"\n";
+      store.appendChild(s);
+    }
+  }
+  for(const cp of customCopies){
+    const s=document.createElement("script");
+    s.type="text/plain";
+    s.setAttribute("data-copy-json","1");
+    s.textContent=JSON.stringify(cp).replace(/<\/script>/gi,"<\\/script>");
+    store.appendChild(s);
+  }
+  clone.querySelector("#gameGrid").innerHTML="";
+  clone.querySelector("#copyGrid").innerHTML="";
+  clone.querySelector("#gameOverlay").style.display="none";
+  clone.querySelector("#gameFrame").removeAttribute("srcdoc");
+  clone.querySelector("#copyModal").classList.remove("open");
+  const out="<!doctype html>\n"+clone.outerHTML;
+  downloadHtml(out,"MuradGames-Tam.html");
+  toast(`📦 MuradGames-Tam.html (${gameSources.size}/6 oyun) yükləndi!`);
+};
+
+render();
+})();
+</script>
+</body>
+</html>
